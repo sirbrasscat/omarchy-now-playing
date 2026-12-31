@@ -1,0 +1,20 @@
+{
+  "title": "Now Playing",
+  "identify": "Identify what's playing",
+  "ambient": "Ambient listening",
+  "ambient.description": "Check the room regularly. Song fingerprints go to Shazam.",
+  "copy": "Copy",
+  "open": "Open in Shazam",
+  "history": "Heard earlier",
+  "clear": "Clear history",
+  "status.ready": "Right-click the icon to identify a song",
+  "status.ambient": "Listening to the room every so often",
+  "status.listening": "Listening…",
+  "status.nomatch": "No match. Try again while the music is clear.",
+  "status.quiet": "Too quiet to identify",
+  "status.muted": "The microphone is muted",
+  "status.nomic": "No microphone found",
+  "status.missing": "SongRec is not installed. Run: omarchy pkg add songrec",
+  "status.error": "Could not reach Shazam",
+  "status.media": "Paused while this computer plays media"
+}

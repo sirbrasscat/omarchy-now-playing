@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pasar.now-playing",
+  "name": "Now Playing",
+  "version": "1.0.0",
+  "author": "sirbrasscat",
+  "description": "Identifies the music playing in the room, on demand or ambiently",
+  "kinds": ["service", "bar-widget"],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Now Playing",
+    "description": "Identifies the music playing in the room",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "center"
+  }
+}

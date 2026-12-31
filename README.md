@@ -1,0 +1,51 @@
+# Now Playing
+
+A Pixel-style "Now Playing" widget for the [Omarchy](https://omarchy.org) bar: it
+identifies the music playing in your room through the microphone, on demand or
+ambiently.
+
+<img src="docs/card.png" alt="The Now Playing card, shown with sample data" width="360">
+
+## Install
+
+    omarchy pkg add songrec
+    omarchy plugin add https://github.com/sirbrasscat/omarchy-now-playing.git --enable
+
+Update later with `omarchy plugin update pasar.now-playing`.
+
+## Use
+
+| On the icon | Does |
+|---|---|
+| Left click | Open the card: current song, history, ambient switch |
+| Right click | Identify now |
+| Middle click | Ambient listening on or off |
+
+Keybinding / CLI: `omarchy-shell pasar.now-playing identify` (also `toggleAmbient`, `status`).
+
+## Settings
+
+    omarchy bar set pasar.now-playing interval 90 --json    # seconds between ambient checks (30-3600)
+    omarchy bar set pasar.now-playing quietDb -47 --json    # clips quieter than this are not sent
+    omarchy bar set pasar.now-playing showLabel false --json
+
+## Privacy
+
+- Ambient listening is off until you turn it on.
+- A check records about 10 s to RAM (`$XDG_RUNTIME_DIR`) and deletes it. Audio is not uploaded;
+  the fingerprint SongRec computes from it goes to Shazam (Apple).
+- Nothing is recorded when the mic is muted or the screen is locked, and ambient checks
+  pause while this computer is playing media. Quiet clips are not sent.
+- Cover art loads from Apple's CDN when the card is open.
+- History (50 songs) is in `~/.local/state/omarchy/pasar.now-playing/`.
+
+Tests: `node --test tests/*.test.js`
+
+## Credits
+
+Recognition is done by [SongRec](https://github.com/marin-m/SongRec), an unofficial
+open-source Shazam client. This project is not affiliated with Shazam, Apple or Google.
+
+## License
+
+[MIT](LICENSE)
