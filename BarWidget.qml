@@ -43,14 +43,14 @@ BarWidget {
   }
 
   function statusText() {
-    if (root.listening) return strings.t("status.listening")
-    if (root.missing.length > 0) return strings.t("status.missing").arg(root.missing.join(", "))
+    if (root.listening) return catalog.t("status.listening")
+    if (root.missing.length > 0) return catalog.t("status.missing").arg(root.missing.join(", "))
     if (root.outcome === "" || root.outcome === "match")
-      return root.ambient ? strings.t("status.ambient") : strings.t("status.ready")
-    return strings.t("status." + root.outcome)
+      return root.ambient ? catalog.t("status.ambient") : catalog.t("status.ready")
+    return catalog.t("status." + root.outcome)
   }
 
-  Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
+  Commons.Translations { id: catalog; directory: Qt.resolvedUrl("i18n") }
 
   BarIconButton {
     id: button
@@ -86,7 +86,7 @@ BarWidget {
       sourceComponent: Component {
         NowPlayingCard {
           widget: root
-          strings: strings
+          strings: catalog
         }
       }
     }
