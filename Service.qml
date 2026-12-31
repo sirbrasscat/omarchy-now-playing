@@ -24,6 +24,8 @@ Item {
   property string outcome: ""
   readonly property bool listening: recognizer.running
   property bool cancelled: false
+  // Packages deps.sh could not find a command from.
+  property var missing: []
   property int misses: 0
 
   readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state")
@@ -45,10 +47,19 @@ Item {
     if (root.shell && root.manifest) root.shell.updateEntryInline(root.manifest.id, next)
   }
 
+  function localPath(name) { return decodeURIComponent(Qt.resolvedUrl(name).toString().replace(/^file:\/\//, "")) }
+
+  function checkDeps() { if (!depsCheck.running) depsCheck.running = true }
+
+  function installDeps() {
+    var script = "'" + root.localPath("deps.sh").replace(/'/g, "'\\''") + "'"
+    Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation", script])
+  }
+
   function identify() {
     if (root.locked || recognizer.running) return
     root.cancelled = false
-    recognizer.command = [Qt.resolvedUrl("recognize.sh").toString().replace(/^file:\/\//, ""), "10", String(root.quietDb)]
+    recognizer.command = [root.localPath("recognize.sh"), "10", String(root.quietDb)]
     recognizer.running = true
   }
 
@@ -74,6 +85,7 @@ Item {
   function apply(output) {
     var result = Model.parseResult(output, Date.now())
     root.outcome = result.status
+    if (result.status === "missing") root.checkDeps()
     if (result.status === "match") {
       root.misses = 0
       root.current = result.track
@@ -95,7 +107,23 @@ Item {
 
   onLockedChanged: if (locked) cancel()
 
-  Component.onCompleted: Quickshell.execDetached(["mkdir", "-p", "-m", "700", root.stateDir])
+  Component.onCompleted: {
+    Quickshell.execDetached(["mkdir", "-p", "-m", "700", root.stateDir])
+    checkDeps()
+  }
+
+  Process {
+    id: depsCheck
+    command: [root.localPath("deps.sh"), "check"]
+    stdout: StdioCollector {
+      id: depsOutput
+      waitForEnd: true
+      onStreamFinished: {
+        root.missing = depsOutput.text.split("\n").filter(line => /^[a-z0-9-]+$/.test(line))
+        if (root.missing.length === 0 && root.outcome === "missing") root.outcome = ""
+      }
+    }
+  }
 
   FileView {
     id: historyFile

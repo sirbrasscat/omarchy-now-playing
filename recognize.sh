@@ -10,7 +10,7 @@ quiet_db=${2:--47}
 
 report() { printf '{"nowPlaying":"%s"}\n' "$1"; exit 0; }
 
-command -v songrec >/dev/null || report missing
+"$(dirname "$0")/deps.sh" check >/dev/null || report missing
 volume=$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ 2>/dev/null) || report nomic
 [[ $volume == *MUTED* ]] && report muted
 

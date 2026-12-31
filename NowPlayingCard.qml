@@ -120,6 +120,18 @@ Column {
 
   Action {
     width: parent.width
+    visible: card.widget.missing.length > 0
+    iconText: "󰇚"
+    text: card.strings.t("install")
+    onClicked: {
+      if (card.widget.service) card.widget.service.installDeps()
+      card.widget.close()
+    }
+  }
+
+  Action {
+    width: parent.width
+    visible: card.widget.missing.length === 0
     iconText: card.widget.listening ? "󱑽" : "󰍬"
     text: card.widget.listening ? card.strings.t("status.listening") : card.strings.t("identify")
     enabled: !card.widget.listening

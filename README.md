@@ -8,8 +8,14 @@ ambiently.
 
 ## Install
 
-    omarchy pkg add songrec
     omarchy plugin add https://github.com/sirbrasscat/omarchy-now-playing.git --enable
+
+Then click the icon. If anything is missing (usually
+[SongRec](https://github.com/marin-m/SongRec)), the card has an **Install missing
+packages** button that opens a terminal and asks for your password. From a
+terminal, the same thing is:
+
+    ~/.config/omarchy/plugins/sirbrasscat.now-playing/deps.sh
 
 Update later with `omarchy plugin update sirbrasscat.now-playing`.
 

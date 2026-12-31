@@ -16,6 +16,7 @@ BarWidget {
   property bool listening: service ? service.listening : false
   property bool ambient: service ? service.ambient : false
   property string outcome: service ? service.outcome : ""
+  property var missing: service ? service.missing : []
   property bool popupOpen: false
   readonly property bool showLabel: setting("showLabel", true) === true
 
@@ -32,6 +33,8 @@ BarWidget {
     service.locked = !!(bar && bar.sessionLocked)
   }
   onServiceChanged: sync()
+  // Opening the card notices packages installed since the last check.
+  onPopupOpenChanged: if (popupOpen && service) service.checkDeps()
   onSettingsChanged: sync()
   Connections {
     target: root.bar
@@ -41,6 +44,7 @@ BarWidget {
 
   function statusText() {
     if (root.listening) return strings.t("status.listening")
+    if (root.missing.length > 0) return strings.t("status.missing").arg(root.missing.join(", "))
     if (root.outcome === "" || root.outcome === "match")
       return root.ambient ? strings.t("status.ambient") : strings.t("status.ready")
     return strings.t("status." + root.outcome)

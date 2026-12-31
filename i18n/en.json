@@ -14,7 +14,8 @@
   "status.quiet": "Too quiet to identify",
   "status.muted": "The microphone is muted",
   "status.nomic": "No microphone found",
-  "status.missing": "SongRec is not installed. Run: omarchy pkg add songrec",
+  "status.missing": "Missing packages: %1",
+  "install": "Install missing packages",
   "status.error": "Could not reach Shazam",
   "status.media": "Paused while this computer plays media"
 }
