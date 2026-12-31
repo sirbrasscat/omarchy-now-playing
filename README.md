@@ -11,7 +11,7 @@ ambiently.
     omarchy pkg add songrec
     omarchy plugin add https://github.com/sirbrasscat/omarchy-now-playing.git --enable
 
-Update later with `omarchy plugin update pasar.now-playing`.
+Update later with `omarchy plugin update sirbrasscat.now-playing`.
 
 ## Use
 
@@ -21,13 +21,13 @@ Update later with `omarchy plugin update pasar.now-playing`.
 | Right click | Identify now |
 | Middle click | Ambient listening on or off |
 
-Keybinding / CLI: `omarchy-shell pasar.now-playing identify` (also `toggleAmbient`, `status`).
+Keybinding / CLI: `omarchy-shell sirbrasscat.now-playing identify` (also `toggleAmbient`, `status`).
 
 ## Settings
 
-    omarchy bar set pasar.now-playing interval 90 --json    # seconds between ambient checks (30-3600)
-    omarchy bar set pasar.now-playing quietDb -47 --json    # clips quieter than this are not sent
-    omarchy bar set pasar.now-playing showLabel false --json
+    omarchy bar set sirbrasscat.now-playing interval 90 --json    # seconds between ambient checks (30-3600)
+    omarchy bar set sirbrasscat.now-playing quietDb -47 --json    # clips quieter than this are not sent
+    omarchy bar set sirbrasscat.now-playing showLabel false --json
 
 ## Privacy
 
@@ -37,7 +37,7 @@ Keybinding / CLI: `omarchy-shell pasar.now-playing identify` (also `toggleAmbien
 - Nothing is recorded when the mic is muted or the screen is locked, and ambient checks
   pause while this computer is playing media. Quiet clips are not sent.
 - Cover art loads from Apple's CDN when the card is open.
-- History (50 songs) is in `~/.local/state/omarchy/pasar.now-playing/`.
+- History (50 songs) is in `~/.local/state/omarchy/sirbrasscat.now-playing/`.
 
 Tests: `node --test tests/*.test.js`
 

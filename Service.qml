@@ -27,7 +27,7 @@ Item {
   property int misses: 0
 
   readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state")
-    + "/omarchy/pasar.now-playing"
+    + "/omarchy/sirbrasscat.now-playing"
 
   function configure(values) {
     root.settings = values || ({})
@@ -129,7 +129,7 @@ Item {
   }
 
   IpcHandler {
-    target: "pasar.now-playing"
+    target: "sirbrasscat.now-playing"
 
     function identify(): string {
       if (root.locked) return "locked"
